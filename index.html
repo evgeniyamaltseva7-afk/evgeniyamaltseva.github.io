@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Детский психолог: консультации для детей и родителей. Адаптация, тревожность, поведение, отношения в семье." />
+  <title>Детский психолог — консультации для детей и родителей</title>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111b32;
+      --text:#e9eefc;
+      --muted:#b8c2e6;
+      --brand:#6ee7ff;
+      --brand2:#a78bfa;
+      --ok:#34d399;
+      --warn:#fbbf24;
+      --shadow: 0 18px 45px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+      --pad: clamp(16px, 3vw, 28px);
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% 0%, rgba(110,231,255,.18), transparent 55%),
+        radial-gradient(900px 600px at 90% 10%, rgba(167,139,250,.18), transparent 55%),
+        radial-gradient(900px 600px at 50% 110%, rgba(52,211,153,.10), transparent 55%),
+        var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding: var(--pad);}
+    .nav{
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.55);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{display:flex; gap:16px; align-items:center; justify-content:space-between; padding: 12px var(--pad); max-width:var(--max); margin:0 auto;}
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 10px 30px rgba(110,231,255,.15);
+      position:relative;
+    }
+    .logo:after{
+      content:""; position:absolute; inset:10px;
+      border-radius:10px;
+      background: rgba(11,18,32,.35);
+      border:1px solid rgba(255,255,255,.15);
+    }
+    .menu{display:flex; gap:14px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .menu a{color:var(--muted); font-weight:600; font-size:14px; padding:8px 10px; border-radius:12px}
+    .menu a:hover{color:var(--text); background: rgba(255,255,255,.06)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding: 12px 16px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(110,231,255,.18), rgba(167,139,250,.18));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      font-weight:800;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn-solid{
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      border: none;
+      color:#061024;
+    }
+    .btn-outline{
+      background: transparent;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:none;
+      color:var(--text);
+    }
+
+    /* Hero */
+    .hero{
+      padding: 38px 0 18px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 22px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .grid{grid-template-columns:1fr}
+      .menu{display:none}
+    }
+    .hcard{
+      background: rgba(17,27,50,.62);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hcard:before{
+      content:""; position:absolute; inset:-2px;
+      background: radial-gradient(800px 260px at 20% 0%, rgba(110,231,255,.20), transparent 60%),
+                  radial-gradient(700px 280px at 80% 20%, rgba(167,139,250,.22), transparent 55%);
+      filter: blur(0px);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .hcard > *{position:relative}
+    .kicker{
+      display:inline-flex; align-items:center; gap:8px;
+      color: var(--muted); font-weight:700; font-size:14px;
+      background: rgba(255,255,255,.06);
+      padding: 8px 10px; border-radius: 999px;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .dot{width:8px;height:8px;border-radius:999px;background:var(--ok)}
+    h1{margin:14px 0 10px; font-size: clamp(28px, 4vw, 44px); line-height:1.1}
+    .lead{color:var(--muted); font-size:16px; margin: 0 0 18px}
+    .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top: 14px}
+    .bullets{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px}
+    @media (max-width:520px){ .bullets{grid-template-columns:1fr} }
+    .bullet{
+      display:flex; gap:10px; align-items:flex-start;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .icon{
+      width:34px;height:34px;border-radius:12px;
+      background: rgba(110,231,255,.15);
+      border:1px solid rgba(110,231,255,.18);
+      display:flex; align-items:center; justify-content:center;
+      flex:0 0 auto;
+    }
+    .icon svg{width:18px;height:18px; fill: var(--brand)}
+    .bullet b{display:block}
+    .bullet span{color:var(--muted); font-size:13px}
+
+    /* Right card */
+    .profile{
+      display:flex; gap:14px; align-items:center; margin-bottom: 16px;
+    }
+    .avatar{
+      width:64px;height:64px;border-radius:18px;
+      background: linear-gradient(135deg, rgba(110,231,255,.35), rgba(167,139,250,.35));
+      border:1px solid rgba(255,255,255,.16);
+      position:relative;
+      overflow:hidden;
+    }
+    .avatar:after{
+      content:""; position:absolute; inset:14px;
+      border-radius:16px;
+      background: rgba(11,18,32,.35);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .name{font-weight:900}
+    .role{color:var(--muted); font-size:13px}
+    .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top: 10px}
+    .chip{
+      padding:8px 10px;
+      border-radius: 999px;
+      font-size:13px; font-weight:700;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      color: var(--muted);
+    }
+    .form{
+      margin-top: 14px;
+      display:grid; gap:10px;
+    }
+    .field{
+      display:grid; gap:6px;
+    }
+    label{font-size:13px; color: var(--muted); font-weight:700}
+    input, textarea, select{
+      width:100%;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      color: var(--text);
+      padding: 12px 12px;
+      border-radius: 14px;
+      outline:none;
+      font-family:var(--font);
+      font-size:14px;
+    }
+    textarea{min-height:92px; resize:vertical}
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(110,231,255,.40);
+      box-shadow: 0 0 0 4px rgba(110,231,255,.12);
+    }
+    .fineprint{color: var(--muted); font-size:12px; margin: 6px 0 0}
+    .mini{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      margin-top: 10px;
+    }
+
+    /* Sections */
+    section{padding: 18px 0}
+    .title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap: 12px; flex-wrap:wrap;
+      margin: 8px 0 14px;
+    }
+    h2{margin:0; font-size: clamp(20px, 3vw, 28px)}
+    .sub{color:var(--muted); margin: 0; max-width: 70ch}
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 920px){ .cards{grid-template-columns:1fr} }
+    .card{
+      background: rgba(17,27,50,.55);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .card b{display:block; margin-bottom:6px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+    .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 920px){ .row{grid-template-columns:1fr} }
+
+    /* Testimonials */
+    .quote{
+      position:relative;
+      padding-left: 14px;
+    }
+    .quote:before{
+      content:"“";
+      position:absolute; left:-2px; top:-8px;
+      font-size: 44px; color: rgba(110,231,255,.35);
+      line-height:1;
+    }
+    .who{margin-top:10px; color: var(--muted); font-size:13px}
+
+    /* FAQ */
+    details{
+      background: rgba(17,27,50,.55);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    details summary{
+      cursor:pointer;
+      list-style:none;
+      font-weight:900;
+    }
+    details summary::-webkit-details-marker{display:none}
+    details p{color:var(--muted); margin: 10px 0 0; font-size:14px}
+
+    /* Footer */
+    footer{
+      border-top:1px solid rgba(255,255,255,.08);
+      padding: 18px 0 30px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-grid{display:flex; gap:14px; justify-content:space-between; flex-wrap:wrap}
+    .links{display:flex; gap:12px; flex-wrap:wrap}
+    .links a{color:var(--muted)}
+    .links a:hover{color:var(--text)}
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Детский психолог</span>
+      </a>
+
+      <nav class="menu" aria-label="Навигация">
+        <a href="#about">Обо мне</a>
+        <a href="#help">С чем помогаю</a>
+        <a href="#formats">Форматы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a class="btn btn-solid" href="#lead">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="grid">
+        <div class="hcard">
+          <div class="kicker"><span class="dot"></span> Онлайн и офлайн консультации · мягко, структурно, без давления</div>
+          <h1>Помогаю детям и родителям пройти сложные периоды — спокойно и с опорой</h1>
+          <p class="lead">
+            Адаптация после переезда, тревожность, агрессия, конфликты, страхи, школьные трудности.
+            Вместе выстроим понятный план, чтобы ребёнку стало легче, а у родителей появилась ясность.
+          </p>
+
+          <div class="cta">
+            <a class="btn btn-solid" href="#lead">Бесплатный 10-минутный созвон</a>
+            <a class="btn btn-outline" href="#help">Посмотреть запросы</a>
+          </div>
+
+          <div class="bullets" aria-label="Преимущества">
+            <div class="bullet">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.6 1.4 4.9 3.5 6.1V20a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-4.9A6.98 6.98 0 0 0 19 9a7 7 0 0 0-7-7zm3 12.3-.5.3V20h-5v-5.4l-.5-.3A5.5 5.5 0 1 1 15 14.3z"/></svg>
+              </div>
+              <div>
+                <b>Понятные шаги</b>
+                <span>после каждой встречи — рекомендации и план на неделю</span>
+              </div>
+            </div>
+            <div class="bullet">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5 3.8 9.7 9 12 5.2-2.3 9-7 9-12V5l-9-4zm0 20.8C7.7 19.6 5 15.5 5 11V6.3L12 3l7 3.3V11c0 4.5-2.7 8.6-7 10.8z"/></svg>
+              </div>
+              <div>
+                <b>Безопасное пространство</b>
+                <span>бережно к ребёнку, уважительно к родителям</span>
+              </div>
+            </div>
+            <div class="bullet">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5C6.5 2 2 6 2 12s4.5 10 10 10 10-4 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.1-8-8s3.6-8 8-8 8 3.1 8 8-3.6 8-8 8z"/></svg>
+              </div>
+              <div>
+                <b>Проверка прогресса</b>
+                <span>отслеживаем изменения: сон, поведение, эмоции, школа</span>
+              </div>
+            </div>
+            <div class="bullet">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M19 3h-14a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V5h14v14zM7 7h10v2H7V7zm0 4h10v2H7v-2zm0 4h7v2H7v-2z"/></svg>
+              </div>
+              <div>
+                <b>Короткие памятки</b>
+                <span>простые техники для дома: «что сказать», «что делать»</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lead form -->
+        <aside class="hcard" id="lead" aria-label="Форма записи">
+          <div class="profile">
+            <div class="avatar" aria-hidden="true"></div>
+            <div>
+              <div class="name">Ваше имя · Психолог</div>
+              <div class="role">детский и семейный психолог · консультации 6–16 лет</div>
+              <div class="chips">
+                <span class="chip">онлайн: Zoom</span>
+                <span class="chip">офлайн: Лос-Анджелес</span>
+                <span class="chip">RU / EN</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="form" onsubmit="return handleSubmit(event)">
+            <div class="field">
+              <label for="parent">Ваше имя</label>
+              <input id="parent" name="parent" placeholder="Например: Джейн" required />
+            </div>
+            <div class="field">
+              <label for="contact">Контакт (телефон/Telegram/email)</label>
+              <input id="contact" name="contact" placeholder="+1… / @username / name@email.com" required />
+            </div>
+            <div class="field">
+              <label for="age">Возраст ребёнка</label>
+              <select id="age" name="age" required>
+                <option value="" selected disabled>Выберите</option>
+                <option>3–5</option>
+                <option>6–9</option>
+                <option>10–12</option>
+                <option>13–16</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="topic">Коротко о запросе</label>
+              <textarea id="topic" name="topic" placeholder="Например: тревога перед школой после переезда, капризы, конфликты…"></textarea>
+            </div>
+
+            <button class="btn btn-solid" type="submit">Отправить заявку</button>
+            <p class="fineprint">Нажимая «Отправить», вы соглашаетесь на обработку данных для связи. Спам не отправляю.</p>
+
+            <div class="mini">
+              <a class="btn btn-outline" href="#contacts">Контакты</a>
+              <a class="btn" href="#formats">Цены и форматы</a>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="title">
+        <h2>Обо мне</h2>
+        <p class="sub">Здесь вставь свои реальные регалии и подход (всё легко заменить).</p>
+      </div>
+
+      <div class="row">
+        <div class="card">
+          <b>Подход</b>
+          <p>
+            Я работаю бережно и структурно: сначала диагностика ситуации, затем — план и поддержка внедрения.
+            В фокусе — эмоциональная регуляция ребёнка, контакт в семье и навыки самопомощи.
+          </p>
+        </div>
+        <div class="card">
+          <b>Образование</b>
+          <p>
+            (Пример) Магистр психологии · 20 лет преподавания · повышение квалификации по детской психологии,
+            семейной терапии и кризисной помощи.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HELP -->
+    <section id="help">
+      <div class="title">
+        <h2>С чем помогаю</h2>
+        <p class="sub">Выбери 6–9 пунктов — лучше конкретно и по боли родителей.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card"><b>Адаптация и переезд</b><p>новая школа/сад, язык, одиночество, культурный стресс.</p></div>
+        <div class="card"><b>Тревожность и страхи</b><p>сон, темнота, контроль, «я боюсь», панические реакции.</p></div>
+        <div class="card"><b>Поведение и границы</b><p>истерики, агрессия, протест, «не слушается», правила дома.</p></div>
+        <div class="card"><b>Школа и мотивация</b><p>прокрастинация, сниженная успеваемость, конфликты с учителями.</p></div>
+        <div class="card"><b>Самооценка</b><p>обидчивость, сравнение, буллинг, «со мной никто не дружит».</p></div>
+        <div class="card"><b>Отношения в семье</b><p>развод, новые партнёры, ревность к младшим, конфликты.</p></div>
+      </div>
+    </section>
+
+    <!-- FORMATS -->
+    <section id="formats">
+      <div class="title">
+        <h2>Форматы и стоимость</h2>
+        <p class="sub">Поставь свои цены. Если хочешь — сделаю 3 пакета и мягкие офферы.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <b>Разовая консультация</b>
+          <p>50–60 минут · онлайн/офлайн</p>
+          <p style="margin-top:10px;color:var(--text);font-weight:900;">$XX</p>
+        </div>
+        <div class="card">
+          <b>Пакет «Старт»</b>
+          <p>4 встречи + план + поддержка в чате</p>
+          <p style="margin-top:10px;color:var(--text);font-weight:900;">$XXX</p>
+        </div>
+        <div class="card">
+          <b>Пакет «Семья»</b>
+          <p>6–8 встреч · ребёнок + родители · домашние задания</p>
+          <p style="margin-top:10px;color:var(--text);font-weight:900;">$XXXX</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+      <div class="title">
+        <h2>Отзывы</h2>
+        <p class="sub">Можно заменить на “кейсы” (без персональных данных) — это часто работает сильнее.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="quote">После переезда ребёнок начал плакать по утрам и отказывался идти в школу. За 3 недели стало заметно легче, появились друзья.</div>
+          <div class="who">Мама, ребёнок 9 лет</div>
+        </div>
+        <div class="card">
+          <div class="quote">Мы наконец договорились о правилах без криков. Поняли, что истерики — это не “манипуляция”, а перегруз.</div>
+          <div class="who">Родители, ребёнок 6 лет</div>
+        </div>
+        <div class="card">
+          <div class="quote">Понравилось, что всё структурно: что делать сегодня, что говорить, как поддерживать. Не просто “поговорили”.</div>
+          <div class="who">Папа, подросток 14 лет</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="title">
+        <h2>FAQ</h2>
+        <p class="sub">Самые частые вопросы, которые снимают тревогу перед первой встречей.</p>
+      </div>
+
+      <div class="row">
+        <details>
+          <summary>С какого возраста вы работаете?</summary>
+          <p>Обычно 6–16 лет. Для 3–5 лет чаще делаем формат “консультация родителей + игра/наблюдение”.</p>
+        </details>
+        <details>
+          <summary>Нужно ли приводить ребёнка на первую встречу?</summary>
+          <p>Не всегда. Часто первая встреча — с родителями: собираем информацию и договариваемся о плане.</p>
+        </details>
+        <details>
+          <summary>Сколько нужно встреч?</summary>
+          <p>Зависит от запроса. Иногда достаточно 1–2 консультаций, иногда — 6–8 для устойчивого результата.</p>
+        </details>
+        <details>
+          <summary>Вы даёте домашние задания?</summary>
+          <p>Да, мягкие и выполнимые: фразы поддержки, упражнения, правила дома, наблюдения.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section id="contacts">
+      <div class="title">
+        <h2>Контакты</h2>
+        <p class="sub">Добавь реальные ссылки на WhatsApp/Telegram/Instagram и место приёма.</p>
+      </div>
+
+      <div class="row">
+        <div class="card">
+          <b>Связаться</b>
+          <p>Telegram: <a href="#" aria-label="Telegram">@yourhandle</a></p>
+          <p>Email: <a href="#" aria-label="Email">you@email.com</a></p>
+          <p>Instagram: <a href="#" aria-label="Instagram">@yourinsta</a></p>
+        </div>
+        <div class="card">
+          <b>Где принимаю</b>
+          <p>Онлайн: Zoom</p>
+          <p>Офлайн: (район/город)</p>
+          <p style="margin-top:10px; font-size:13px;">* Можно добавить карту Google (iframe) — скажи, вставлю.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>© <span id="y"></span> Детский психолог · Все права защищены</div>
+        <div class="links">
+          <a href="#about">Обо мне</a>
+          <a href="#formats">Форматы</a>
+          <a href="#lead">Запись</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Год в футере
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Фейковая отправка формы (без сервера)
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      // В реальном проекте тут будет fetch(...) на ваш сервер/форм-сервис
+      alert("Заявка создана ✅\n\n" +
+            "Имя: " + (data.parent || "") + "\n" +
+            "Контакт: " + (data.contact || "") + "\n" +
+            "Возраст: " + (data.age || "") + "\n" +
+            "Запрос: " + (data.topic || "") + "\n\n" +
+            "Подключим отправку на Telegram/Email — скажи, куда удобнее.");
+      form.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
